@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Dashboard</title>
+    <link rel="stylesheet" href="CSS/dashboard.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <img src="image/techbridge-logo.png" alt="Tech Bridge Logo">
+
+            <nav class="primary-navigation">
+                <ul>
+                    <li><a href="index.html">Home</a> </li>
+                    <li><a href="programe.html">Programes</a></li>
+                    <li><a href="task-informations.html">Tasks</a></li>
+                    <li><a href="challenge-hub.html">Challenge Hub</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </nav>
+        </header>
+    
+
+    <main class="page-shell">
+        <div class="topbar">
+        <div class="brand"><span>TechBridge <span class="muted">/ Learner space</span></span></div>
+        <span class="eyebrow">Internship dashboard</span>
+        </div>
+
+    <section class="welcome" aria-labelledby="welcomeTitle">
+      <div>
+        <div class="eyebrow">Your learning journey</div>
+        <h1 id="welcomeTitle">Welcome, <span id="displayName">Intern</span>!</h1>
+        <p id="welcomeMessage">Keep learning, keep building, and take one practical step forward every day. Your progress is updated as you complete each task.</p>
+        <div class="status-line"><span class="status-dot"></span><span id="trackStatus">Getting started · 0 of 8 tasks completed</span></div>
+      </div>
+      <div class="welcome-controls">
+        <label for="visitorName">Visitor's name</label>
+        <input id="visitorName" type="text" placeholder="Enter your name" value="Intern">
+        <label for="trackName">Track name</label>
+        <input id="trackName" type="text" value="Website Development" placeholder="e.g. Data Analysis">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="progressTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow">Your activity</div><h2 id="progressTitle">Progress overview</h2><p class="muted">A quick snapshot of your eight learning tasks.</p></div>
+      </div>
+      <div class="panel progress-panel">
+        <div class="stats">
+          <div class="stat-card"><span class="label">Total tasks</span><strong class="number" id="totalTasks">8</strong></div>
+          <div class="stat-card"><span class="label">Tasks completed</span><strong class="number" id="completedTasks">0</strong></div>
+          <div class="stat-card"><span class="label">Tasks remaining</span><strong class="number" id="remainingTasks">8</strong></div>
+          <div class="stat-card"><span class="label">Overall progress</span><strong class="number" id="progressPercent">0%</strong></div>
+        </div>
+        <div class="progress-head"><span>Completion progress</span><span id="progressLabel">0% complete</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Overall task progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tasksTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow">Learn by doing</div><h2 id="tasksTitle">Your 8 learning tasks</h2><p class="muted">Mark tasks complete as you finish them. Your dashboard updates instantly.</p></div>
+      </div>
+      <div class="task-toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Completed">Completed</button>
+          <button class="filter-btn" data-filter="In Progress">In Progress</button>
+          <button class="filter-btn" data-filter="Not Started">Not Started</button>
+        </div>
+        <span class="muted" id="taskCountLabel">Showing 8 tasks</span>
+      </div>
+      <div class="task-grid" id="taskGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section two-column">
+      <div class="panel challenge-panel">
+        <div class="eyebrow">Put your skills to work</div>
+        <h2>Challenge Hub</h2>
+        <p class="muted">Open the Challenge Hub to explore practical activities, follow task instructions, and create projects for your portfolio.</p>
+        <a class="btn btn-primary" href="challenge-hub.html" target="_blank" rel="noopener">Open Challenge Hub ↗</a>
+        <iframe class="preview-frame" src="challenge-hub.html" title="Challenge Hub preview" loading="lazy"></iframe>
+        <p class="preview-note">Preview loads challenge-hub from the same website folder. If your file has a different name, update the link and iframe src in this page.</p>
+      </div>
+      <div class="tech-panel">
+        <div class="eyebrow">Keep exploring</div>
+        <h2>Modern Web Technologies</h2>
+        <p class="muted">Select a technology to learn what it does and where it fits into web development.</p>
+        <div class="tech-tabs" role="tablist" aria-label="Technology topics">
+          <button class="tech-tab active" data-tech="next">Next.js</button>
+          <button class="tech-tab" data-tech="vue">Vue.js</button>
+          <button class="tech-tab" data-tech="angular">Angular</button>
+          <button class="tech-tab" data-tech="backend">Backend</button>
+        </div>
+        <div class="tech-content" id="techContent" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div><div class="eyebrow" id="modalTaskNumber">Task details</div><h2 id="modalTitle">Task title</h2></div>
+        <button class="close-btn" id="closeModal" aria-label="Close task details">×</button>
+      </div>
+      <div class="detail-meta"><span class="pill not-started" id="modalStatus">Not Started</span><span class="tech-chip" id="modalDuration">Estimated time</span></div>
+      <p id="modalDescription"></p>
+      <div class="detail-box"><strong>What to do</strong><p id="modalInstructions" style="margin:7px 0 0;color:#68748a"></p></div>
+      <div class="detail-box"><strong>Expected outcome</strong><p id="modalOutcome" style="margin:7px 0 0;color:#68748a"></p></div>
+      <div style="margin-top:18px"><button class="btn btn-primary" id="modalComplete">Mark as Completed</button></div>
+    </div>
+  </div>
+  </div>
+  <div class="wrapper">
+        <h2><span>TechBridge:</span> Social Media links</h2>
+        <footer>
+            <a href="https://chat.whatsapp.com/FqpBvYS4oaK32cXDxc8JIS?utm_source=chatgpt.com"><img src="image/1796598170026.png" alt="WhatsApp"></a>
+            <a href="https://www.linkedin.com/company/techbridge-services/"><img src="image/1796598170047.png" alt="Linkedin Location"></a>
+            <a href="techbridgebaslink@gmail.com"><img src="image/1796598303452.png" alt="E-mail Address"></a>
+            <a href="https://www.facebook.com/p/Baselink-Services-100066771475783/"><img src="image/1796598170084.png" alt="Facebook"></a>
+            <a href="#"><img src="image/1796598170065.png" alt="Instegram"></a>
+        </footer>
+    </div> 
+  <script src="JS/dashboard.js"></script>
+    
+</body>
+</html>
